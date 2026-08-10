@@ -1,96 +1,1133 @@
+:root {
+    --black: #0b0b0b;
+    --softBlack: #151414;
+    --cream: #f2ede4;
+    --warmCream: #e8e0d4;
+    --stone: #cfc4b4;
+    --wine: #271315;
+    --gold: #aa8e58;
+    --darkGold: #826a3e;
+    --grey: #a5a09a;
+    --white: #ffffff;
+}
+
 * {
     padding: 0;
     margin: 0;
     text-decoration: none;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+}
+
+body,
+button,
+a {
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1,
+h2 {
     font-family: 'Playfair Display', serif;
+    font-weight: 500;
 }
 
-.logoBox{
-    text-align: center;
+img {
+    display: block;
+    max-width: 100%;
 }
 
-.logoBox img{
-    width: 150px; 
-    margin-top: 20px;
-
+button,
+a {
+    color: inherit;
 }
 
-.logoBox p{
-    font-size: 12px;
-}
-
-
-.buttonRow {
-    display: flex;
-    justify-content: center;
-    gap: 50px;
-    padding: 20px;
-    
-  }
-
-  .buttonRow button {
-    position: relative;
-    background: none;
+button {
     border: none;
-    font-size: 14px;
-    font-weight: bold;
-    color: black;
-    cursor: pointer;
-    padding: 10px 0;
-    transition: color 0.4s ease;
-  }
-  
-  .buttonRow button::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background-color: black;
-    transform: translateX(-50%);
-    transition: width 0.4s ease;
-  }
-  
-  
-  .buttonRow button:hover::after {
-    width: 100%; 
-  }
-  
-  
-.imageGallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 15px; 
-    max-width: 60%;
-    margin: auto; 
 }
 
-.galleryItem {
+
+.siteHeader {
+    width: 100%;
+    height: 76px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(242, 237, 228, 0.94);
+    border-bottom: 1px solid rgba(11, 11, 11, 0.14);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-110%);
+    transition:
+        opacity 450ms ease,
+        transform 450ms ease;
+}
+
+.siteHeader.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.headerInner {
+    width: min(1400px, calc(100% - 50px));
+    height: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.headerLogo {
+    width: 66px;
+    display: flex;
+    align-items: center;
+}
+
+.headerLogo img {
+    width: 100%;
+}
+
+.siteNavigation {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.siteNavigation a {
+    color: var(--black);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 10px 0;
+}
+
+.siteNavigation a::after {
+    content: '';
+    width: 0;
+    height: 1px;
+    background-color: var(--gold);
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    transform: translateX(-50%);
+    transition: width 300ms ease;
+}
+
+.siteNavigation a:hover::after,
+.siteNavigation a.active::after {
+    width: 100%;
+}
+
+.siteNavigation .reservationLink {
+    color: var(--cream);
+    background-color: var(--black);
+    padding: 12px 18px;
+    border: 1px solid var(--black);
+    transition:
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+.siteNavigation .reservationLink::after {
+    display: none;
+}
+
+.siteNavigation .reservationLink:hover {
+    color: var(--black);
+    background-color: transparent;
+}
+
+.menuButton {
+    width: 42px;
+    height: 42px;
+    display: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.menuButton span {
+    width: 23px;
+    height: 1px;
+    background-color: var(--black);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition:
+        top 300ms ease,
+        transform 300ms ease;
+}
+
+.menuButton span:first-child {
+    top: 17px;
+}
+
+.menuButton span:last-child {
+    top: 25px;
+}
+
+.siteHeader.menuOpen .menuButton span:first-child {
+    top: 21px;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.siteHeader.menuOpen .menuButton span:last-child {
+    top: 21px;
+    transform: translateX(-50%) rotate(-45deg);
+}
+
+
+.introSection {
+    --logo-scale: 1;
+    --logo-move: 0px;
+    --divider-progress: 0;
+    --slogan-opacity: 0;
+    --slogan-move: 26px;
+    --scroll-opacity: 1;
+
+    height: 190vh;
+    position: relative;
+    background:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.55), transparent 48%),
+        var(--cream);
+}
+
+.introSticky {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.introFrame {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(11, 11, 11, 0.14);
+    pointer-events: none;
+}
+
+.introFrame::before,
+.introFrame::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    position: absolute;
+    border: 1px solid rgba(11, 11, 11, 0.22);
+}
+
+.introFrame::before {
+    top: 12px;
+    left: 12px;
+}
+
+.introFrame::after {
+    right: 12px;
+    bottom: 12px;
+}
+
+.introContent {
+    width: 100%;
+    padding: 0 24px;
+    color: var(--black);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.introLogo {
+    width: clamp(300px, 41vw, 560px);
+    transform:
+        translate3d(0, var(--logo-move), 0)
+        scale(var(--logo-scale));
+    transform-origin: center;
+    will-change: transform;
+}
+
+.introDivider {
+    width: 90px;
+    height: 1px;
+    background-color: var(--gold);
+    margin-top: 10px;
+    margin-bottom: 28px;
+    transform: scaleX(var(--divider-progress));
+    transform-origin: center;
+    will-change: transform;
+}
+
+.introSlogan {
+    opacity: var(--slogan-opacity);
+    transform: translate3d(0, var(--slogan-move), 0);
+    will-change: opacity, transform;
+}
+
+.introSlogan p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+}
+
+.scrollPrompt {
+    color: var(--black);
+    position: absolute;
+    left: 50%;
+    bottom: 46px;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: var(--scroll-opacity);
+    will-change: opacity;
+}
+
+.scrollPrompt p {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.scrollPrompt span {
+    width: 1px;
+    height: 44px;
+    display: block;
+    background-color: var(--black);
+    margin: 14px auto 0 auto;
+    transform-origin: top;
+    animation: scrollLineAnimation 1.8s ease-in-out infinite;
+}
+
+
+.panelSection {
+    --panel-scale: 1;
+    --panel-opacity: 1;
+    --panel-move: 0px;
+    --panel-radius: 28px;
+
+    height: 150vh;
+    height: 150svh;
+    position: relative;
+    padding: 7vh 4vw 0 4vw;
+    background-color: var(--black);
+}
+
+.panelSectionOne {
+    z-index: 1;
+}
+
+.panelSectionTwo {
+    z-index: 2;
+}
+
+.panelSectionThree {
+    z-index: 3;
+}
+
+.panelSectionFour {
+    z-index: 4;
+}
+
+.storyPanel {
+    width: min(1400px, 100%);
+    height: calc(100vh - 110px);
+    height: calc(100svh - 110px);
+    max-height: 820px;
+    min-height: 560px;
+    margin: auto;
+    position: sticky;
+    top: 88px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    opacity: var(--panel-opacity);
+    border-radius: var(--panel-radius);
+    transform:
+        translate3d(0, var(--panel-move), 0)
+        scale(var(--panel-scale));
+    transform-origin: center top;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.32);
+    will-change: transform, opacity, border-radius;
+}
+
+.panelCream {
+    background-color: var(--cream);
+    color: var(--black);
+}
+
+.panelDark {
+    background-color: var(--softBlack);
+    color: var(--cream);
+}
+
+.panelStone {
+    background-color: var(--stone);
+    color: var(--black);
+}
+
+.panelWine {
+    background-color: var(--wine);
+    color: var(--cream);
+}
+
+.panelCopy {
+    padding: clamp(42px, 6vw, 100px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    z-index: 2;
+}
+
+.imageLeft .panelCopy {
+    order: 2;
+}
+
+.imageLeft .panelImage {
+    order: 1;
+}
+
+.panelNumber {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.panelLabel {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.panelCopy h1 {
+    max-width: 620px;
+    font-size: clamp(44px, 5vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+}
+
+.panelDescription {
+    max-width: 560px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: inherit;
+    opacity: 0.78;
+}
+
+.careerNote {
+    max-width: 520px;
+    margin-top: 30px;
+    padding-left: 20px;
+    border-left: 1px solid var(--gold);
+}
+
+.careerNote h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.careerNote p {
+    font-size: 13px;
+    line-height: 1.7;
+    opacity: 0.74;
+}
+
+.panelActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+}
+
+.darkButton,
+.lightButton,
+.outlineDarkButton,
+.outlineLightButton {
+    min-height: 46px;
+    padding: 0 22px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    transition:
+        background-color 300ms ease,
+        color 300ms ease,
+        border-color 300ms ease,
+        transform 300ms ease;
+}
+
+.darkButton {
+    color: var(--cream);
+    background-color: var(--black);
+    border-color: var(--black);
+}
+
+.darkButton:hover {
+    color: var(--black);
+    background-color: transparent;
+    transform: translateY(-2px);
+}
+
+.lightButton {
+    color: var(--black);
+    background-color: var(--cream);
+    border-color: var(--cream);
+}
+
+.lightButton:hover {
+    color: var(--cream);
+    background-color: transparent;
+    transform: translateY(-2px);
+}
+
+.staticButton {
+    cursor: pointer;
+}
+
+.outlineDarkButton {
+    color: var(--black);
+    background-color: transparent;
+    border-color: rgba(11, 11, 11, 0.50);
+}
+
+.outlineDarkButton:hover {
+    color: var(--cream);
+    background-color: var(--black);
+    border-color: var(--black);
+    transform: translateY(-2px);
+}
+
+.outlineLightButton {
+    color: var(--cream);
+    background-color: transparent;
+    border-color: rgba(242, 237, 228, 0.55);
+}
+
+.outlineLightButton:hover {
+    color: var(--black);
+    background-color: var(--cream);
+    border-color: var(--cream);
+    transform: translateY(-2px);
+}
+
+.panelImage {
+    height: 100%;
+    position: relative;
     overflow: hidden;
 }
 
-.galleryItem img {
+.panelImage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            120deg,
+            rgba(0, 0, 0, 0.05),
+            transparent 45%,
+            rgba(0, 0, 0, 0.16)
+        );
+    pointer-events: none;
+}
+
+.panelImage img {
     width: 100%;
-    height: 95%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 15px;
+    transform: scale(1);
+}
+
+.menuPreview {
+    width: min(500px, 100%);
+    margin-top: 30px;
+    border-top: 1px solid rgba(11, 11, 11, 0.22);
+}
+
+.menuPreviewItem {
+    width: 100%;
+    padding: 13px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid rgba(11, 11, 11, 0.22);
+}
+
+.menuPreviewItem span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+}
+
+.menuPreviewItem span:last-child {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    opacity: 0.64;
 }
 
 
-.tall {
-    grid-row: span 2;
+.animationsReady .storyPanel .panelCopy > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 650ms ease,
+        transform 650ms ease;
 }
 
-.wide {
-    grid-column: span 2;
+.animationsReady .storyPanel .panelImage img {
+    transform: scale(1.08);
+    transition: transform 1300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.animationsReady .storyPanel.panelVisible .panelCopy > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animationsReady .storyPanel.panelVisible .panelCopy > *:nth-child(1) {
+    transition-delay: 80ms;
+}
+
+.animationsReady .storyPanel.panelVisible .panelCopy > *:nth-child(2) {
+    transition-delay: 150ms;
+}
+
+.animationsReady .storyPanel.panelVisible .panelCopy > *:nth-child(3) {
+    transition-delay: 220ms;
+}
+
+.animationsReady .storyPanel.panelVisible .panelCopy > *:nth-child(4) {
+    transition-delay: 300ms;
+}
+
+.animationsReady .storyPanel.panelVisible .panelCopy > *:nth-child(5) {
+    transition-delay: 370ms;
+}
+
+.animationsReady .storyPanel.panelVisible .panelCopy > *:nth-child(6) {
+    transition-delay: 440ms;
+}
+
+.animationsReady .storyPanel.panelVisible .panelImage img {
+    transform: scale(1);
+}
+
+
+.reservationSection {
+    min-height: 88vh;
+    min-height: 88svh;
+    position: relative;
+    z-index: 10;
+    padding: 90px 24px;
+    background:
+        linear-gradient(rgba(11, 11, 11, 0.76), rgba(11, 11, 11, 0.92)),
+        url("../img/pasta.jpg");
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.reservationContent {
+    width: min(850px, 100%);
+    text-align: center;
+}
+
+.reservationLabel {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.reservationContent h1 {
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+}
+
+.reservationContent > p:not(.reservationLabel) {
+    max-width: 620px;
+    margin: auto;
+    color: rgba(242, 237, 228, 0.76);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.reservationActions {
+    margin-top: 34px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+.siteFooter {
+    position: relative;
+    z-index: 10;
+    background-color: var(--black);
+    color: var(--cream);
+    border-top: 1px solid rgba(242, 237, 228, 0.15);
+}
+
+.footerContent {
+    width: min(1300px, calc(100% - 50px));
+    margin: auto;
+    padding: 80px 0;
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 60px;
+}
+
+.footerBrand img {
+    width: 105px;
+    filter: invert(1);
+    margin-bottom: 22px;
+}
+
+.footerBrand p {
+    max-width: 280px;
+    color: rgba(242, 237, 228, 0.60);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.footerSection h2 {
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.footerSection p {
+    color: rgba(242, 237, 228, 0.65);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footerSpacing {
+    margin-top: 14px;
+}
 
 .disclaimer {
     text-align: center;
-    margin: 30px 0;
-    color: #555;
-    font-size: 12px;
+    padding: 24px 20px;
+    color: rgba(242, 237, 228, 0.35);
+    font-size: 18px;
+    border-top: 1px solid rgba(242, 237, 228, 0.10);
+}
+
+
+@keyframes scrollLineAnimation {
+    0% {
+        transform: scaleY(0);
+        transform-origin: top;
+    }
+
+    45% {
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+
+    55% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+    }
+
+    100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+}
+
+
+@media (max-width: 1050px) {
+    .siteNavigation {
+        gap: 22px;
+    }
+
+    .storyPanel {
+        grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .panelCopy {
+        padding: 44px;
+    }
+
+    .panelCopy h1 {
+        font-size: clamp(40px, 5vw, 62px);
+    }
+
+    .footerContent {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .siteHeader {
+        height: 68px;
+    }
+
+    .headerInner {
+        width: calc(100% - 30px);
+    }
+
+    .headerLogo {
+        width: 56px;
+    }
+
+    .menuButton {
+        display: block;
+        z-index: 2;
+    }
+
+    .siteNavigation {
+        width: 100%;
+        max-height: 0;
+        position: absolute;
+        top: 67px;
+        left: 0;
+        overflow: hidden;
+        background-color: rgba(242, 237, 228, 0.98);
+        border-bottom: 1px solid rgba(11, 11, 11, 0.14);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        opacity: 0;
+        transition:
+            max-height 450ms ease,
+            opacity 300ms ease;
+    }
+
+    .siteHeader.menuOpen .siteNavigation {
+        max-height: 430px;
+        opacity: 1;
+    }
+
+    .siteNavigation a {
+        width: 100%;
+        padding: 17px 24px;
+        border-bottom: 1px solid rgba(11, 11, 11, 0.08);
+    }
+
+    .siteNavigation a::after {
+        display: none;
+    }
+
+    .siteNavigation a.active {
+        color: var(--darkGold);
+    }
+
+    .siteNavigation .reservationLink {
+        color: var(--cream);
+        padding: 18px 24px;
+        background-color: var(--black);
+        border: none;
+    }
+
+
+    .introSection {
+        height: 175vh;
+        height: 175svh;
+    }
+
+    .introFrame {
+        inset: 14px;
+    }
+
+    .introLogo {
+        width: clamp(230px, 74vw, 360px);
+    }
+
+    .introDivider {
+        width: 70px;
+        margin-bottom: 22px;
+    }
+
+    .introSlogan p {
+        font-size: clamp(31px, 10vw, 50px);
+    }
+
+    .scrollPrompt {
+        bottom: 32px;
+    }
+
+
+    .panelSection {
+        height: 150vh;
+        height: 150svh;
+        padding: 8vh 14px 0 14px;
+    }
+
+    .storyPanel {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        top: 140px;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 400px auto;
+        border-radius: 22px;
+    }
+
+    .panelCopy,
+    .imageLeft .panelCopy {
+        order: 2;
+    }
+
+    .panelImage,
+    .imageLeft .panelImage {
+        order: 1;
+    }
+
+    .panelCopy {
+        padding: 26px 24px;
+        justify-content: flex-start;
+        overflow: hidden;
+    }
+
+    .panelNumber {
+        font-size: 9px;
+        margin-bottom: 8px;
+    }
+
+    .panelLabel {
+        font-size: 9px;
+        margin-bottom: 10px;
+    }
+
+    .panelCopy h1 {
+        font-size: clamp(34px, 10vw, 47px);
+        line-height: 1;
+        letter-spacing: -1px;
+        margin-bottom: 14px;
+    }
+
+    .panelDescription {
+        font-size: 13px;
+        line-height: 1.62;
+    }
+
+    .careerNote {
+        margin-top: 15px;
+        padding-left: 13px;
+    }
+
+    .careerNote h2 {
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
+
+    .careerNote p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .panelActions {
+        width: 100%;
+        margin-top: 17px;
+        gap: 8px;
+    }
+
+    .darkButton,
+    .lightButton,
+    .outlineDarkButton,
+    .outlineLightButton {
+        min-height: 40px;
+        padding: 0 15px;
+        font-size: 9px;
+    }
+
+    .menuPreview {
+        margin-top: 14px;
+    }
+
+    .menuPreviewItem {
+        padding: 8px 0;
+    }
+
+    .menuPreviewItem span:first-child {
+        font-size: 13px;
+    }
+
+    .menuPreviewItem span:last-child {
+        font-size: 8px;
+    }
+
+
+    .reservationSection {
+        min-height: 82vh;
+        min-height: 82svh;
+        padding: 70px 20px;
+    }
+
+    .reservationContent h1 {
+        font-size: clamp(46px, 14vw, 70px);
+    }
+
+    .reservationContent > p:not(.reservationLabel) {
+        font-size: 13px;
+    }
+
+
+    .footerContent {
+        width: calc(100% - 40px);
+        padding: 60px 0;
+        grid-template-columns: 1fr 1fr;
+        gap: 44px 24px;
+    }
+
+    .footerBrand {
+        grid-column: span 2;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .introSlogan p {
+        font-size: 34px;
+    }
+
+    .panelCopy {
+        padding: 22px 20px;
+    }
+
+    .panelCopy h1 {
+        font-size: 34px;
+    }
+
+    .panelActions {
+        flex-direction: column;
+    }
+
+    .darkButton,
+    .lightButton,
+    .outlineDarkButton,
+    .outlineLightButton {
+        width: 100%;
+    }
+
+    .footerContent {
+        grid-template-columns: 1fr;
+    }
+
+    .footerBrand {
+        grid-column: span 1;
+    }
+}
+
+
+@media (max-width: 768px) and (max-height: 700px) {
+    .storyPanel {
+        grid-template-rows: 180px auto;
+    }
+
+    .panelCopy {
+        padding-top: 17px;
+        padding-bottom: 17px;
+    }
+
+    .panelNumber,
+    .panelLabel {
+        margin-bottom: 5px;
+    }
+
+    .panelCopy h1 {
+        font-size: 30px;
+        margin-bottom: 9px;
+    }
+
+    .panelDescription {
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .careerNote {
+        margin-top: 10px;
+    }
+
+    .careerNote p {
+        display: none;
+    }
+
+    .panelActions {
+        margin-top: 11px;
+    }
+
+    .darkButton,
+    .lightButton,
+    .outlineDarkButton,
+    .outlineLightButton {
+        min-height: 34px;
+    }
+
+    .menuPreview {
+        margin-top: 9px;
+    }
+
+    .menuPreviewItem {
+        padding: 5px 0;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scrollPrompt span {
+        animation: none;
+    }
+
+    .siteHeader,
+    .siteNavigation,
+    .menuButton span,
+    .siteNavigation a::after,
+    .darkButton,
+    .lightButton,
+    .outlineDarkButton,
+    .outlineLightButton,
+    .storyPanel .panelCopy > *,
+    .storyPanel .panelImage img {
+        transition: none;
+    }
 }
