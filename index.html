@@ -3,59 +3,544 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="css/styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <title>Rolls Royce | Main</title>
 
 </head>
+
 <body>
 
-    <div class="logoBox">
-        <img src="img/rr.png" alt="Rolls Royce Logo">
-        <p>Where Culinary Perfection is the Standard</p>
+<div id="topLink"></div>
+
+<header class="siteHeader">
+
+    <div class="headerInner">
+
+        <a class="headerLogo" href="#topLink" aria-label="Return to the beginning of the page">
+            <img src="img/rr.png" alt="Rolls Royce Logo">
+        </a>
+
+        <button class="menuButton" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNavigation">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="siteNavigation" id="siteNavigation">
+            <a href="#story">Our Story</a>
+            <a href="#order">Order</a>
+            <a href="#menu">Menu</a>
+            <a href="#catering">Catering</a>
+            <a class="reservationLink" href="#reservation">Reservations</a>
+        </nav>
+
     </div>
 
-    <div class="buttonRow">
-        <button>About Us</button>
-        <button>Order</button>
-        <button>View Menu</button>
-        <button>Catering</button>
-        <button>Careers</button>
-    </div>
+</header>
 
 
-    <div class="imageGallery"> 
-        
-        <div class="galleryItem tall">
-            <img src="img/dough.jpg" alt="Dough">
-        </div> 
+<main>
 
-        <div class="galleryItem">
-            <img src="img/pizza.jpg" alt="Pizza">
+    <section class="introSection" id="home">
+
+        <div class="introSticky">
+
+            <div class="introFrame"></div>
+
+            <div class="introContent">
+
+                <img class="introLogo" src="img/rr.png" alt="Rolls Royce Logo">
+
+                <div class="introDivider"></div>
+
+                <div class="introSlogan">
+                    <p>Where Culinary Perfection</p>
+                    <p>is the Standard</p>
+                </div>
+
+            </div>
+
+            <div class="scrollPrompt">
+                <p>Scroll to discover</p>
+                <span></span>
+            </div>
+
         </div>
 
-        <div class="galleryItem tall">
-            <img  src="img/pastaDough.jpg" alt="Pasta Dough">
+    </section>
+
+
+    <section class="panelSection panelSectionOne" id="story">
+
+        <article class="storyPanel panelCream panelTextLeft">
+
+            <div class="panelCopy">
+
+                <p class="panelNumber">01</p>
+
+                <p class="panelLabel">Our Story</p>
+
+                <h1>A Tradition Built Around Detail</h1>
+
+                <p class="panelDescription">
+                    Our approach begins with carefully selected ingredients, traditional preparation, and an uncompromising attention to every dish we serve.
+                </p>
+
+                <div class="careerNote">
+                    <h2>Join Our Team</h2>
+
+                    <p>
+                        Discover opportunities in our kitchen, dining room, and catering service.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="panelImage">
+                <img src="img/dough.jpg" alt="Fresh dough being prepared by hand">
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <section class="panelSection panelSectionTwo" id="order">
+
+        <article class="storyPanel panelDark imageLeft">
+
+            <div class="panelCopy">
+
+                <p class="panelNumber">02</p>
+
+                <p class="panelLabel">Order</p>
+
+                <h1>Prepared Especially for You</h1>
+
+                <p class="panelDescription">
+                    Enjoy our signature dishes where every order is prepared with the same care and attention as our Dealership experiences.
+                </p>
+
+                <div class="panelActions">
+                    <span class="lightButton staticButton">Order Online</span>
+                </div>
+
+            </div>
+
+            <div class="panelImage">
+                <img src="img/pizza.jpg" alt="Freshly prepared artisan pizza">
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <section class="panelSection panelSectionThree" id="menu">
+
+        <article class="storyPanel panelStone panelTextLeft">
+
+            <div class="panelCopy">
+
+                <p class="panelNumber">03</p>
+
+                <p class="panelLabel">Our Menu</p>
+
+                <h1>Crafted by Hand</h1>
+
+                <p class="panelDescription">
+                    Explore handmade pasta, artisan pizza, carefully selected ingredients, and dishes inspired by timeless culinary traditions.
+                </p>
+
+                <div class="menuPreview">
+
+                    <div class="menuPreviewItem">
+                        <span>Artisan Pizza</span>
+                        <span>Signature</span>
+                    </div>
+
+                    <div class="menuPreviewItem">
+                        <span>Handmade Pasta</span>
+                        <span>Daily</span>
+                    </div>
+
+                    <div class="menuPreviewItem">
+                        <span>Seasonal Plates</span>
+                        <span>Curated</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panelImage">
+                <img src="img/pastaDough.jpg" alt="Fresh pasta dough being prepared">
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <section class="panelSection panelSectionFour" id="catering">
+
+        <article class="storyPanel panelWine imageLeft">
+
+            <div class="panelCopy">
+
+                <p class="panelNumber">04</p>
+
+                <p class="panelLabel">Catering</p>
+
+                <h1>Made for Every Occasion</h1>
+
+                <p class="panelDescription">
+                    From private gatherings to larger celebrations, our catering service brings a carefully prepared dining experience directly to your event.
+                </p>
+
+                <div class="panelActions">
+                    <span class="lightButton staticButton">Explore Catering</span>
+                </div>
+
+            </div>
+
+            <div class="panelImage">
+                <img src="img/pasta.jpg" alt="Freshly prepared pasta dish">
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <section class="reservationSection" id="reservation">
+
+        <div class="reservationContent">
+
+            <p class="reservationLabel">Reservations</p>
+
+            <h1>An Evening to Remember</h1>
+
+            <p>
+                Experience carefully prepared cuisine in an atmosphere designed around comfort, service, and attention to detail.
+            </p>
+
+            <div class="reservationActions">
+                <span class="lightButton staticButton">Reserve a Table</span>
+            </div>
+
         </div>
 
-        <div class="galleryItem">
-            <img src="img/pasta.jpg" alt="Pasta">
-        </div> 
+    </section>
 
+</main>
+
+
+<footer class="siteFooter">
+
+    <div class="footerContent">
+
+        <div class="footerBrand">
+
+            <img src="img/rr.png" alt="Rolls Royce Logo">
+
+            <p>
+                Where Culinary Perfection is the Standard
+            </p>
+
+        </div>
+
+        <div class="footerSection">
+
+            <h2>Visit</h2>
+
+            <p>123 Culinary Avenue</p>
+            <p>Toronto, Ontario</p>
+            <p>Canada</p>
+
+        </div>
+
+        <div class="footerSection">
+
+            <h2>Hours</h2>
+
+            <p>Monday to Thursday</p>
+            <p>5:00 PM to 10:00 PM</p>
+
+            <p class="footerSpacing">Friday to Sunday</p>
+            <p>5:00 PM to 11:00 PM</p>
+
+        </div>
+
+        <div class="footerSection">
+
+            <h2>Contact</h2>
+
+            <p>(123)-345-6789</p>
+            <p>restaurant@example.com</p>
+
+        </div>
 
     </div>
 
-
-    <footer class="disclaimer">
+    <div class="disclaimer">
         <small>
-            This is a student project. Rolls-Royce is a trademark of its respective owner. No affiliation.
+            This is a student project. Rolls-Royce is a trademark of its respective owner (BMW Group). No affiliation.
         </small>
-    </footer>
-    
-      
+    </div>
+
+</footer>
+
+
+<script>
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const body = document.body;
+        const siteHeader = document.querySelector('.siteHeader');
+        const menuButton = document.querySelector('.menuButton');
+        const navigationLinks = document.querySelectorAll('.siteNavigation a');
+        const introSection = document.querySelector('.introSection');
+        const panelSections = document.querySelectorAll('.panelSection');
+        const reducedMotionSetting = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        let isAnimationFrameRequested = false;
+
+
+        body.classList.add('animationsReady');
+
+
+        function clampValue(value, minimumValue, maximumValue) {
+            if (value < minimumValue) {
+                return minimumValue;
+            }
+
+            if (value > maximumValue) {
+                return maximumValue;
+            }
+
+            return value;
+        }
+
+
+        function openNavigationMenu() {
+            siteHeader.classList.add('menuOpen');
+            menuButton.setAttribute('aria-expanded', 'true');
+            menuButton.setAttribute('aria-label', 'Close navigation menu');
+        }
+
+
+        function closeNavigationMenu() {
+            siteHeader.classList.remove('menuOpen');
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Open navigation menu');
+        }
+
+
+        function toggleNavigationMenu() {
+            if (siteHeader.classList.contains('menuOpen')) {
+                closeNavigationMenu();
+            }
+            else {
+                openNavigationMenu();
+            }
+        }
+
+
+        function updateIntroAnimation() {
+            const viewportHeight = window.innerHeight;
+            const introRectangle = introSection.getBoundingClientRect();
+            const introScrollDistance = introSection.offsetHeight - viewportHeight;
+
+            let introProgress = 0;
+
+            if (introScrollDistance > 0) {
+                introProgress = -introRectangle.top / introScrollDistance;
+            }
+
+            introProgress = clampValue(introProgress, 0, 1);
+
+
+            if (reducedMotionSetting.matches) {
+                introSection.style.setProperty('--logo-scale', '0.46');
+                introSection.style.setProperty('--logo-move', '-40px');
+                introSection.style.setProperty('--divider-progress', '1');
+                introSection.style.setProperty('--slogan-opacity', '1');
+                introSection.style.setProperty('--slogan-move', '0px');
+                introSection.style.setProperty('--scroll-opacity', '0');
+            }
+            else {
+                const logoScale = 1 - introProgress * 0.58;
+                const logoMove = introProgress * -65;
+                const dividerProgress = clampValue((introProgress - 0.22) / 0.25, 0, 1);
+                const sloganProgress = clampValue((introProgress - 0.38) / 0.30, 0, 1);
+                const scrollPromptOpacity = 1 - clampValue(introProgress / 0.24, 0, 1);
+
+                introSection.style.setProperty('--logo-scale', logoScale.toFixed(3));
+                introSection.style.setProperty('--logo-move', logoMove.toFixed(1) + 'px');
+                introSection.style.setProperty('--divider-progress', dividerProgress.toFixed(3));
+                introSection.style.setProperty('--slogan-opacity', sloganProgress.toFixed(3));
+                introSection.style.setProperty('--slogan-move', ((1 - sloganProgress) * 26).toFixed(1) + 'px');
+                introSection.style.setProperty('--scroll-opacity', scrollPromptOpacity.toFixed(3));
+            }
+
+
+            if (introProgress > 0.72) {
+                siteHeader.classList.add('show');
+            }
+            else {
+                siteHeader.classList.remove('show');
+                closeNavigationMenu();
+            }
+        }
+
+
+        function updatePanelAnimation() {
+            const viewportHeight = window.innerHeight;
+
+            panelSections.forEach(section => {
+                const sectionRectangle = section.getBoundingClientRect();
+                const scrollableDistance = section.offsetHeight - viewportHeight;
+
+                let sectionProgress = 0;
+
+                if (scrollableDistance > 0) {
+                    sectionProgress = -sectionRectangle.top / scrollableDistance;
+                }
+
+                sectionProgress = clampValue(sectionProgress, 0, 1);
+
+                let shrinkingProgress = clampValue((sectionProgress - 0.48) / 0.52, 0, 1);
+
+
+                if (reducedMotionSetting.matches) {
+                    shrinkingProgress = 0;
+                }
+
+
+                const panelScale = 1 - shrinkingProgress * 0.065;
+                const panelOpacity = 1 - shrinkingProgress * 0.42;
+                const panelMove = shrinkingProgress * -24;
+                const panelRadius = 28 + shrinkingProgress * 16;
+
+                section.style.setProperty('--panel-scale', panelScale.toFixed(3));
+                section.style.setProperty('--panel-opacity', panelOpacity.toFixed(3));
+                section.style.setProperty('--panel-move', panelMove.toFixed(1) + 'px');
+                section.style.setProperty('--panel-radius', panelRadius.toFixed(1) + 'px');
+            });
+        }
+
+
+        function updateScrollAnimations() {
+            updateIntroAnimation();
+            updatePanelAnimation();
+
+            isAnimationFrameRequested = false;
+        }
+
+
+        function requestAnimationUpdate() {
+            if (isAnimationFrameRequested) {
+                return;
+            }
+
+            isAnimationFrameRequested = true;
+
+            window.requestAnimationFrame(updateScrollAnimations);
+        }
+
+
+        const panelObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const selectedPanel = entry.target.querySelector('.storyPanel');
+
+                    if (selectedPanel) {
+                        selectedPanel.classList.add('panelVisible');
+                    }
+                }
+            });
+        }, {
+            root: null,
+            rootMargin: '0px 0px -12% 0px',
+            threshold: 0.18
+        });
+
+
+        const navigationObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                navigationLinks.forEach(link => {
+                    link.classList.remove('active');
+
+                    if (link.getAttribute('href') === '#' + entry.target.id) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }, {
+            root: null,
+            rootMargin: '-42% 0px -42% 0px',
+            threshold: 0
+        });
+
+
+        panelSections.forEach(section => {
+            panelObserver.observe(section);
+            navigationObserver.observe(section);
+        });
+
+
+        menuButton.addEventListener('click', function () {
+            toggleNavigationMenu();
+        });
+
+
+        navigationLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                closeNavigationMenu();
+            });
+        });
+
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeNavigationMenu();
+            }
+        });
+
+
+        window.addEventListener('scroll', requestAnimationUpdate, {
+            passive: true
+        });
+
+
+        window.addEventListener('resize', function () {
+            closeNavigationMenu();
+            requestAnimationUpdate();
+        });
+
+
+        reducedMotionSetting.addEventListener('change', function () {
+            requestAnimationUpdate();
+        });
+
+
+        updateScrollAnimations();
+    });
+
+
+</script>
+
 </body>
 
 </html>
-
 
 <!-- Images:
 
